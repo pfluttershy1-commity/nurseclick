@@ -4,254 +4,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#641f35">
-<meta name="description" content="Nurseclick - conhecimento, ciência e aprendizado em enfermagem.">
-<title>Nurseclick | Conhecimento que cuida</title>
+<meta name="theme-color" content="#641d36">
+<title>Nurseclick | Conhecimento em Saúde</title>
+<meta name="description" content="Pesquise doenças, medicamentos, procedimentos, artigos científicos e conteúdos de enfermagem em fontes confiáveis.">
 <style>
+:root{--wine:#641d36;--wine2:#842e4c;--cream:#faf6f1;--rose:#ead6d8;--ink:#34252b;--muted:#806e74}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#faf7f2;color:#38272d;font-family:Arial,sans-serif;line-height:1.7}
-header{background:#641f35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-family:Georgia,serif;font-size:30px;font-weight:bold}
-.logo span{color:#e9b9c8}
-nav{display:flex;flex-wrap:wrap;gap:14px}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:#efc5d0}
-.hero{background:linear-gradient(120deg,#641f35,#873d56);padding:75px 8%;color:white}
-.hero small{letter-spacing:3px;color:#efc5d0}
-.hero h1{font: bold clamp(36px,6vw,58px) Georgia,serif;line-height:1.15;max-width:750px;margin:15px 0}
-.hero p{max-width:620px;color:#f4e7ea}
-.container{max-width:1100px;margin:auto;padding:45px 6%}
-h2{font:32px Georgia,serif;color:#641f35;margin-bottom:5px}
-.intro{color:#796b70;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-.card{background:white;padding:23px;border-radius:13px;border:1px solid #eadfe1;box-shadow:0 5px 18px #641f3510}
-.card h3{color:#641f35;font-family:Georgia,serif;margin-top:0}
-.card p{font-size:14px;color:#6d5d63}
-.card a{color:#812e49;font-weight:bold;text-decoration:none;font-size:13px}
-.article{background:white;border-left:4px solid #812e49;padding:22px;margin:18px 0;border-radius:6px}
-.article h3{color:#641f35;margin-top:0}
-.article p,.article li{font-size:15px}
-.search{width:100%;padding:14px;border:1px solid #d9c6cc;border-radius:9px;font-size:15px;margin:18px 0}
-.note{background:#f0e3e7;padding:18px;border-radius:10px;font-size:14px}
-details{background:white;padding:16px;border-radius:8px;margin:12px 0;border:1px solid #eadfe1}
-summary{color:#641f35;font-weight:bold;cursor:pointer}
-footer{background:#3d1726;color:#f7e9ed;text-align:center;padding:35px 15px}
-footer .logo{font-size:27px}
-footer p{font-size:13px}
-@media(max-width:600px){header{align-items:flex-start}nav{gap:10px}.hero{padding:55px 7%}.container{padding:35px 6%}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(130deg,#50172d,#812e4b);color:white;padding:25px 7% 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#e8bdca}
+.tag{font-size:12px;color:#f2dce3}
+.hero{text-align:center;padding:48px 10px 25px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}
+.hero p{color:#f0dce3;line-height:1.6;margin:0 auto 25px;max-width:600px}
+.search{display:flex;max-width:720px;margin:auto;background:white;border-radius:13px;padding:6px;box-shadow:0 8px 25px #300d1d55}
+.search input{border:0;outline:0;flex:1;min-width:0;padding:14px;font-size:16px;color:#34252b}
+.search button{border:0;background:var(--wine2);color:white;padding:0 23px;border-radius:9px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+h2{color:var(--wine);font-size:23px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:white;border:1px solid #eadfe1;border-radius:15px;padding:19px;text-decoration:none;color:inherit;display:block;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#b77b91;box-shadow:0 7px 20px #641d3610}
+.emoji{font-size:27px;margin-bottom:10px}
+.card h3{color:var(--wine);margin:0 0 8px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+section{margin:38px 0}
+.results{display:none;background:white;border:1px solid #eadfe1;border-radius:15px;padding:20px;margin-top:20px}
+.results h2{margin-bottom:5px}
+.resultlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
+.resultlinks a{padding:14px;border-radius:10px;background:#faf3f5;color:var(--wine);text-decoration:none;font-weight:bold;font-size:14px}
+.resultlinks a:hover{background:var(--rose)}
+.notice{background:#f1e5e8;border-left:4px solid var(--wine2);padding:17px;border-radius:8px;color:#553340;font-size:13px;line-height:1.6}
+footer{background:#401426;color:#f3dfe5;text-align:center;padding:30px 18px;margin-top:45px;font-size:13px;line-height:1.8}
+footer strong{font-size:19px}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:500px){header{padding:20px 17px 28px}.hero{padding-top:37px}.search button{padding:0 15px}.logo{font-size:24px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">Nurse<span>click.</span></div>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#biblioteca">Biblioteca</a>
-<a href="#anatomia">Anatomia</a>
-<a href="#farmacologia">Farmacologia</a>
-<a href="#sus">SUS</a>
-<a href="#videos">Vídeos</a>
-<a href="#estudos">Estudos</a>
-</nav>
+ <div class="top">
+  <div class="logo">nurse<span>click</span>.</div>
+  <div class="tag">Conhecimento que conecta.</div>
+ </div>
+ <div class="hero">
+  <h1>O que você quer aprender hoje?</h1>
+  <p>Encontre informações em saúde, artigos científicos, protocolos, medicamentos e conteúdos para seus estudos.</p>
+  <div class="search">
+   <input id="q" type="search" placeholder="Pesquise uma doença, medicamento, procedimento..." onkeydown="if(event.key==='Enter')pesquisar()">
+   <button onclick="pesquisar()">Pesquisar</button>
+  </div>
+ </div>
 </header>
 
-<section class="hero" id="inicio">
-<small>EDUCAÇÃO • CIÊNCIA • ENFERMAGEM</small>
-<h1>Conhecimento que cuida. Ciência que transforma.</h1>
-<p>Um espaço de aprendizado para estudantes e profissionais de enfermagem. Explore conteúdos, revise conceitos e descubra o universo da ciência em saúde.</p>
-</section>
+<main>
+ <div id="results" class="results">
+  <h2 id="resultTitle">Resultados da pesquisa</h2>
+  <p class="subtitle">Escolha onde deseja pesquisar. Os links levam às fontes e plataformas originais.</p>
+  <div class="resultlinks" id="links"></div>
+ </div>
 
-<section class="container">
-<h2>Bem-vindo ao Nurseclick</h2>
-<p class="intro">Aprender enfermagem vai muito além de decorar procedimentos. É desenvolver conhecimento, responsabilidade e pensamento crítico.</p>
-<div class="grid">
-<div class="card"><h3>📚 Biblioteca</h3><p>Conteúdos organizados para facilitar seus estudos.</p><a href="#biblioteca">Explorar →</a></div>
-<div class="card"><h3>🔬 Ciência</h3><p>Pesquisas, evidências e leitura científica.</p><a href="#ciencia">Conhecer →</a></div>
-<div class="card"><h3>🩺 Prática</h3><p>Fundamentos e conhecimentos da assistência.</p><a href="#pratica">Estudar →</a></div>
-<div class="card"><h3>🎓 Estudos</h3><p>Questões para revisar o que você aprendeu.</p><a href="#estudos">Começar →</a></div>
-</div>
-</section>
+ <section>
+  <h2>Explore o conhecimento</h2>
+  <p class="subtitle">Escolha uma área para começar sua pesquisa.</p>
+  <div class="grid">
+   <a class="card" href="javascript:buscarCategoria('doenças e patologias')">
+    <div class="emoji">🧬</div><h3>Doenças e patologias</h3><p>Conceitos, fisiopatologia, sintomas, diagnóstico e tratamentos.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('medicamentos e farmacologia')">
+    <div class="emoji">💊</div><h3>Medicamentos</h3><p>Farmacologia, bulas, indicações, contraindicações e posologias.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('vacinas e imunização')">
+    <div class="emoji">💉</div><h3>Vacinas</h3><p>Calendários, imunização, orientações e documentos oficiais.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('procedimentos de enfermagem')">
+    <div class="emoji">🩺</div><h3>Procedimentos</h3><p>Técnicas, fundamentos, materiais e videoaulas educativas.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('anatomia humana')">
+    <div class="emoji">🫀</div><h3>Anatomia</h3><p>Sistemas do corpo humano, órgãos e estruturas anatômicas.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('sistematização da assistência de enfermagem SAE')">
+    <div class="emoji">📋</div><h3>SAE e diagnósticos</h3><p>Processo de enfermagem, planejamento e documentação do cuidado.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('semiologia e semiotécnica')">
+    <div class="emoji">🔎</div><h3>Semiologia</h3><p>Avaliação, sinais, sintomas e exame físico.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('saúde coletiva e atenção primária')">
+    <div class="emoji">🏥</div><h3>Saúde coletiva</h3><p>SUS, políticas públicas, APS e vigilância em saúde.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('enfermagem e cuidados com feridas')">
+    <div class="emoji">🩹</div><h3>Feridas e curativos</h3><p>Avaliação, coberturas, cicatrização e cuidados.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('disciplinas da graduação em enfermagem')">
+    <div class="emoji">🎓</div><h3>Faculdade</h3><p>Conteúdos acadêmicos e disciplinas da graduação.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('saúde materno infantil')">
+    <div class="emoji">👶</div><h3>Saúde materno-infantil</h3><p>Pré-natal, puericultura, saúde da mulher e da criança.</p>
+   </a>
+   <a class="card" href="javascript:buscarCategoria('saúde animal veterinária')">
+    <div class="emoji">🐾</div><h3>Saúde animal</h3><p>Materiais educativos e pesquisas em saúde veterinária.</p>
+   </a>
+  </div>
+ </section>
 
-<section class="container" id="biblioteca">
-<h2>Biblioteca de enfermagem</h2>
-<p class="intro">Encontre conteúdos essenciais para sua formação.</p>
-<input class="search" id="busca" placeholder="Pesquisar conteúdo..." oninput="filtrar()">
-<div class="grid" id="materiais">
-<div class="card material"><h3>Fundamentos de enfermagem</h3><p>Conceitos, cuidado humanizado, sinais vitais e assistência.</p><a href="#fundamentos">Ler conteúdo →</a></div>
-<div class="card material"><h3>Processo de Enfermagem</h3><p>As etapas do processo e o raciocínio clínico.</p><a href="#processo">Ler conteúdo →</a></div>
-<div class="card material"><h3>Segurança do paciente</h3><p>Prevenção de incidentes e qualidade assistencial.</p><a href="#seguranca">Ler conteúdo →</a></div>
-<div class="card material"><h3>Anatomia</h3><p>Conheça os sistemas do corpo humano.</p><a href="#anatomia">Ler conteúdo →</a></div>
-<div class="card material"><h3>Farmacologia</h3><p>Princípios dos medicamentos e segurança.</p><a href="#farmacologia">Ler conteúdo →</a></div>
-<div class="card material"><h3>Saúde coletiva</h3><p>SUS, APS e vigilância em saúde.</p><a href="#sus">Ler conteúdo →</a></div>
-</div>
-</section>
+ <section>
+  <h2>Biblioteca científica</h2>
+  <p class="subtitle">Acesse plataformas de pesquisa e instituições de referência.</p>
+  <div class="grid">
+   <a class="card" href="https://bvsalud.org/" target="_blank"><div class="emoji">📚</div><h3>BVS</h3><p>Biblioteca Virtual em Saúde.</p></a>
+   <a class="card" href="https://www.scielo.br/" target="_blank"><div class="emoji">🔬</div><h3>SciELO</h3><p>Artigos científicos e periódicos.</p></a>
+   <a class="card" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank"><div class="emoji">🌎</div><h3>PubMed</h3><p>Literatura biomédica internacional.</p></a>
+   <a class="card" href="https://www.gov.br/saude/pt-br" target="_blank"><div class="emoji">🇧🇷</div><h3>Ministério da Saúde</h3><p>Protocolos, manuais e políticas públicas.</p></a>
+   <a class="card" href="https://www.gov.br/anvisa/pt-br" target="_blank"><div class="emoji">🛡️</div><h3>Anvisa</h3><p>Regulamentações e informações sanitárias.</p></a>
+   <a class="card" href="https://www.cofen.gov.br/" target="_blank"><div class="emoji">⚕️</div><h3>COFEN</h3><p>Normas e legislação profissional.</p></a>
+   <a class="card" href="https://www.cochranelibrary.com/" target="_blank"><div class="emoji">📖</div><h3>Cochrane</h3><p>Revisões sistemáticas e evidências.</p></a>
+   <a class="card" href="https://www.gov.br/saude/pt-br/composicao/sectics/daf/rename" target="_blank"><div class="emoji">💊</div><h3>RENAME</h3><p>Relação Nacional de Medicamentos Essenciais.</p></a>
+  </div>
+ </section>
 
-<section class="container" id="fundamentos">
-<h2>Fundamentos de enfermagem</h2>
-<div class="article">
-<h3>O que é enfermagem?</h3>
-<p>A enfermagem é uma ciência e prática profissional voltada ao cuidado de pessoas, famílias e comunidades. Atua na promoção da saúde, prevenção de doenças, recuperação e reabilitação.</p>
-<p>O cuidado envolve conhecimento científico, habilidades técnicas, comunicação, ética e respeito à dignidade humana.</p>
-</div>
-<div class="article">
-<h3>Cuidado humanizado</h3>
-<p>Considera as necessidades físicas, emocionais, sociais e culturais da pessoa. Escuta qualificada, acolhimento e respeito à autonomia são elementos fundamentais.</p>
-</div>
-<div class="article">
-<h3>Sinais vitais</h3>
-<p>São parâmetros utilizados para acompanhar condições fisiológicas e reconhecer possíveis alterações:</p>
-<ul><li>Temperatura corporal.</li><li>Frequência cardíaca.</li><li>Frequência respiratória.</li><li>Pressão arterial.</li><li>Saturação de oxigênio.</li><li>Dor, conforme avaliação apropriada.</li></ul>
-<p>A interpretação depende da idade, condição clínica e contexto da pessoa.</p>
-</div>
-</section>
+ <section>
+  <h2>Aprenda assistindo</h2>
+  <p class="subtitle">Encontre demonstrações, aulas e explicações em vídeo.</p>
+  <div class="grid">
+   <a class="card" href="https://www.youtube.com/results?search_query=procedimentos+de+enfermagem+aula" target="_blank"><div class="emoji">▶️</div><h3>Procedimentos</h3><p>Vídeos educativos de técnicas de enfermagem.</p></a>
+   <a class="card" href="https://www.youtube.com/results?search_query=anatomia+humana+aula" target="_blank"><div class="emoji">🫁</div><h3>Anatomia em vídeo</h3><p>Aulas e explicações sobre o corpo humano.</p></a>
+   <a class="card" href="https://www.youtube.com/results?search_query=farmacologia+para+enfermagem" target="_blank"><div class="emoji">💊</div><h3>Farmacologia</h3><p>Aulas sobre medicamentos e seus mecanismos.</p></a>
+  </div>
+ </section>
 
-<section class="container" id="processo">
-<h2>Processo de Enfermagem</h2>
-<p class="intro">Método que organiza o cuidado e orienta o raciocínio clínico.</p>
-<div class="article">
-<h3>As cinco etapas</h3>
-<ol>
-<li><b>Avaliação:</b> coleta de dados subjetivos e objetivos.</li>
-<li><b>Diagnóstico:</b> identificação das necessidades e respostas humanas.</li>
-<li><b>Planejamento:</b> definição dos resultados esperados e intervenções.</li>
-<li><b>Implementação:</b> realização das intervenções planejadas.</li>
-<li><b>Evolução:</b> avaliação dos resultados e revisão do plano de cuidados.</li>
-</ol>
-<p>Consulte a Resolução COFEN nº 736/2024 e as atualizações normativas aplicáveis.</p>
-</div>
-</section>
-
-<section class="container" id="seguranca">
-<h2>Segurança do paciente</h2>
-<p class="intro">A prevenção de danos é parte essencial da qualidade da assistência.</p>
-<div class="grid">
-<div class="card"><h3>Identificação</h3><p>Confirmar a identificação conforme protocolo institucional.</p></div>
-<div class="card"><h3>Comunicação</h3><p>Transmitir informações completas e claras entre profissionais.</p></div>
-<div class="card"><h3>Medicamentos</h3><p>Seguir prescrição, protocolos e procedimentos de segurança.</p></div>
-<div class="card"><h3>Infecções</h3><p>Higienização das mãos e precauções recomendadas.</p></div>
-<div class="card"><h3>Quedas</h3><p>Avaliar riscos e implementar medidas preventivas.</p></div>
-<div class="card"><h3>Lesão por pressão</h3><p>Avaliar pele, mobilidade e fatores de risco.</p></div>
-</div>
-</section>
-
-<section class="container" id="pratica">
-<h2>Prática e procedimentos</h2>
-<div class="article">
-<h3>Curativos e feridas</h3>
-<p>A avaliação considera localização, dimensões, tecidos presentes, exsudato, bordas, pele ao redor e possíveis sinais de complicação. A escolha da cobertura depende da avaliação profissional e dos protocolos aplicáveis.</p>
-</div>
-<div class="article">
-<h3>Higienização das mãos</h3>
-<p>É uma das principais medidas para prevenir a transmissão de microrganismos nos serviços de saúde. Deve seguir os momentos e recomendações da Organização Mundial da Saúde.</p>
-</div>
-<div class="article">
-<h3>Registros de enfermagem</h3>
-<p>Devem ser claros, objetivos, completos, cronológicos e fiéis aos cuidados efetivamente prestados, respeitando as normas profissionais.</p>
-</div>
-</section>
-
-<section class="container" id="anatomia">
-<h2>Anatomia e fisiologia</h2>
-<div class="article"><h3>Sistema cardiovascular</h3><p>Formado pelo coração e vasos sanguíneos. Transporta sangue, oxigênio, nutrientes e outras substâncias pelo organismo.</p></div>
-<div class="article"><h3>Sistema respiratório</h3><p>Realiza as trocas gasosas, permitindo a entrada de oxigênio e a eliminação de dióxido de carbono.</p></div>
-<div class="article"><h3>Sistema renal</h3><p>Os rins filtram o sangue e participam do equilíbrio de líquidos, eletrólitos e do pH corporal.</p></div>
-<div class="article"><h3>Sistema nervoso</h3><p>Coordena funções corporais, percepção sensorial, movimentos, memória e respostas aos estímulos.</p></div>
-<div class="article"><h3>Sistema digestório</h3><p>Realiza a digestão dos alimentos, absorção de nutrientes e eliminação de resíduos.</p></div>
-</section>
-
-<section class="container" id="farmacologia">
-<h2>Farmacologia</h2>
-<div class="article"><h3>Farmacocinética</h3><p>Estuda o que o organismo faz com o medicamento: absorção, distribuição, metabolismo e excreção.</p></div>
-<div class="article"><h3>Farmacodinâmica</h3><p>Estuda os efeitos dos medicamentos no organismo e seus mecanismos de ação.</p></div>
-<div class="article"><h3>Vias de administração</h3><p>Incluem vias oral, sublingual, tópica, inalatória e parenteral. Cada uma apresenta características e cuidados próprios.</p></div>
-<div class="note">Doses, diluições e administração devem ser estudadas e realizadas conforme prescrição, legislação, protocolos e competência profissional.</div>
-</section>
-
-<section class="container" id="sus">
-<h2>SUS e saúde coletiva</h2>
-<div class="article">
-<h3>Princípios doutrinários</h3>
-<ul>
-<li><b>Universalidade:</b> saúde como direito de todos.</li>
-<li><b>Integralidade:</b> cuidado considerando as diferentes necessidades.</li>
-<li><b>Equidade:</b> atenção conforme as necessidades, buscando reduzir desigualdades.</li>
-</ul>
-</div>
-<div class="article"><h3>Atenção Primária à Saúde</h3><p>Desenvolve ações de promoção, prevenção, diagnóstico, tratamento, reabilitação e acompanhamento contínuo, sendo uma das principais portas de entrada do SUS.</p></div>
-<div class="article"><h3>Vigilância em saúde</h3><p>Envolve vigilância epidemiológica, sanitária, ambiental e saúde do trabalhador, contribuindo para identificar riscos e proteger a população.</p></div>
-<div class="article"><h3>Promoção da saúde</h3><p>Busca melhorar a qualidade de vida por meio de educação em saúde, participação social e enfrentamento dos determinantes sociais.</p></div>
-</section>
-
-<section class="container" id="ciencia">
-<h2>Biblioteca científica</h2>
-<p class="intro">Aprenda a pesquisar e avaliar evidências científicas.</p>
-<div class="article">
-<h3>Como ler um artigo científico?</h3>
-<ol>
-<li>Identifique o problema e o objetivo do estudo.</li>
-<li>Leia o resumo.</li>
-<li>Observe o método e o desenho da pesquisa.</li>
-<li>Analise os resultados.</li>
-<li>Observe limitações e conclusões.</li>
-<li>Confira referências e data de publicação.</li>
-</ol>
-</div>
-<div class="grid">
-<div class="card"><h3>BVS</h3><p>Biblioteca Virtual em Saúde.</p><a href="https://bvsalud.org/" target="_blank" rel="noopener">Acessar →</a></div>
-<div class="card"><h3>SciELO</h3><p>Periódicos científicos de acesso aberto.</p><a href="https://scielo.org/" target="_blank" rel="noopener">Acessar →</a></div>
-<div class="card"><h3>PubMed</h3><p>Literatura biomédica e ciências da saúde.</p><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">Acessar →</a></div>
-<div class="card"><h3>Cochrane</h3><p>Revisões sistemáticas e evidências em saúde.</p><a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener">Acessar →</a></div>
-</div>
-<p class="intro">Os textos deste site são materiais introdutórios autorais, não resumos de artigos específicos.</p>
-</section>
-
-<section class="container" id="videos">
-<h2>Videoteca</h2>
-<p class="intro">Fontes para complementar os estudos com materiais educativos.</p>
-<div class="grid">
-<div class="card"><h3>UNA-SUS</h3><p>Cursos e educação permanente em saúde.</p><a href="https://www.unasus.gov.br/" target="_blank" rel="noopener">Acessar plataforma →</a></div>
-<div class="card"><h3>Canal Saúde</h3><p>Produções educativas sobre saúde pública.</p><a href="https://www.canalsaude.fiocruz.br/" target="_blank" rel="noopener">Assistir →</a></div>
-<div class="card"><h3>Ministério da Saúde</h3><p>Campanhas e materiais institucionais.</p><a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener">Acessar →</a></div>
-</div>
-</section>
-
-<section class="container" id="estudos">
-<h2>Teste seus conhecimentos</h2>
-<p class="intro">Questões de revisão com respostas explicadas.</p>
-<div class="article"><h3>1. Qual é um princípio doutrinário do SUS?</h3><details><summary>Ver resposta</summary><p><b>Universalidade:</b> saúde é um direito de todos.</p></details></div>
-<div class="article"><h3>2. Qual etapa envolve a coleta de dados?</h3><details><summary>Ver resposta</summary><p><b>Avaliação de Enfermagem:</b> coleta de dados subjetivos e objetivos.</p></details></div>
-<div class="article"><h3>3. Qual a finalidade da higienização das mãos?</h3><details><summary>Ver resposta</summary><p>Reduzir a transmissão de microrganismos e prevenir infecções.</p></details></div>
-<div class="article"><h3>4. O que é farmacocinética?</h3><details><summary>Ver resposta</summary><p>Estudo da absorção, distribuição, metabolismo e excreção dos medicamentos.</p></details></div>
-</section>
-
-<section class="container" id="etica">
-<h2>Ética e responsabilidade</h2>
-<div class="article">
-<h3>Privacidade do paciente</h3>
-<p>Não publique fotografias, vídeos, prontuários, exames ou informações que permitam identificar pacientes. Desfocar um rosto não garante anonimização.</p>
-</div>
-<div class="article">
-<h3>Compromisso com a ciência</h3>
-<p>Consulte protocolos oficiais, legislação vigente e literatura científica atualizada antes de aplicar conhecimentos na prática profissional.</p>
-</div>
-<div class="note">O Nurseclick é um projeto educacional independente. Não substitui formação profissional, supervisão clínica ou protocolos institucionais.</div>
-</section>
+ <section>
+  <h2>Compromisso com a informação</h2>
+  <div class="notice">
+   O Nurseclick é uma plataforma educativa. Informações sobre medicamentos, doses e posologias devem ser conferidas na bula vigente, em protocolos oficiais e nas normas aplicáveis. A dose adequada depende de fatores clínicos e da avaliação do profissional responsável. O conteúdo não substitui avaliação, prescrição ou supervisão profissional.
+   <br><br>
+   Os artigos, vídeos e documentos pertencem aos seus respectivos autores e instituições. O Nurseclick direciona o usuário às fontes originais.
+  </div>
+ </section>
+</main>
 
 <footer>
-<div class="logo">Nurse<span>click.</span></div>
-<p>Conhecimento que cuida. Ciência que transforma.</p>
-<p>Um espaço de aprendizagem para a comunidade de enfermagem.</p>
-<p>© 2026 Nurseclick — Projeto educacional independente.</p>
+ <strong>nurseclick.</strong><br>
+ Conhecimento acessível. Enfermagem conectada.<br>
+ <span>Um espaço de pesquisa e aprendizado em saúde.</span>
 </footer>
 
 <script>
-function filtrar(){
-const termo=document.getElementById("busca").value.toLowerCase();
-document.querySelectorAll(".material").forEach(item=>{
-item.style.display=item.innerText.toLowerCase().includes(termo)?"block":"none";
-});
+function pesquisar(){
+ const q=document.getElementById('q').value.trim();
+ if(!q){alert('Digite o que deseja pesquisar.');return;}
+ mostrarResultados(q);
+}
+function buscarCategoria(q){
+ document.getElementById('q').value=q;
+ mostrarResultados(q);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function mostrarResultados(q){
+ const termo=encodeURIComponent(q);
+ const resultados=[
+  ['🌐 Pesquisa geral','https://www.google.com/search?q='+termo+'+saúde'],
+  ['🏛️ Ministério da Saúde','https://www.google.com/search?q='+termo+'+site%3Agov.br%2Fsaude'],
+  ['💊 Anvisa e bulas oficiais','https://www.google.com/search?q='+termo+'+site%3Agov.br%2Fanvisa'],
+  ['📚 Biblioteca Virtual em Saúde','https://pesquisa.bvsalud.org/portal/?q='+termo],
+  ['🔬 Artigos SciELO','https://search.scielo.org/?q='+termo],
+  ['🌎 PubMed','https://pubmed.ncbi.nlm.nih.gov/?term='+termo],
+  ['🎓 Google Acadêmico','https://scholar.google.com/scholar?q='+termo],
+  ['▶️ Videoaulas no YouTube','https://www.youtube.com/results?search_query='+termo+'+saúde'],
+  ['📋 Protocolos e documentos','https://www.google.com/search?q='+termo+'+protocolo+clínico+site%3Agov.br'],
+  ['📖 COFEN e normas','https://www.google.com/search?q='+termo+'+site%3Acofen.gov.br']
+ ];
+ if(/medicamento|farmacologia|dose|posologia|bula/i.test(q)){
+  resultados.unshift(['💊 Bulas e informações de medicamentos','https://www.google.com/search?q='+termo+'+bula+profissional+Anvisa']);
+  resultados.unshift(['🏥 Medicamentos no SUS e protocolos','https://www.google.com/search?q='+termo+'+protocolo+medicamento+SUS+site%3Agov.br']);
+ }
+ document.getElementById('resultTitle').textContent='Pesquisa: '+q;
+ document.getElementById('links').innerHTML=resultados.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+' ↗</a>').join('');
+ document.getElementById('results').style.display='block';
+ document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 </script>
 </body>
